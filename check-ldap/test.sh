@@ -21,8 +21,8 @@ image=osixia/openldap
 password=passpass
 
 # By default, LDAP_DOMAIN=example.org and LDAP_ORGANISATION=Example Inc
-docker run --name "test-$plugin" -p "$port:389" -d \
-	-e "LDAP_ADMIN_PASSWORD=$password" \
+docker run --name "test-$plugin" -p "$port:3890" -d \
+    -e "OPENLDAP_BOOTSTRAP_DATA_ROOT_PASSWORD_HASHED={SSHA}pwokdQvwXE4qAnV5TRQ4/UZU8gBLOUF1" \
 	"$image"
 trap 'docker stop test-$plugin; docker rm test-$plugin; exit' EXIT
 sleep 10
